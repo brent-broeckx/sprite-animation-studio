@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flipkit — Animation Studio</title>
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <header>
+    <strong><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 10 9 4h6L6 28H0L7 10zm11 0 8-6h12l-2 6H18l-2 5h10l-2 6H14l-3 7H5z"/></svg>Flipkit</strong>
+    <button id="project" title="New project or reload example">Moonhop <i class="ph ph-caret-down"></i></button>
+    <div class="group history"><button id="undo" title="Undo (Ctrl Z)"><i class="ph ph-arrow-arc-left"></i></button><button id="redo" title="Redo (Ctrl Shift Z)"><i class="ph ph-arrow-arc-right"></i></button></div>
+    <button id="import" title="Import images"><i class="ph ph-upload-simple"></i><span>Import</span></button>
+    <input hidden id="files" type="file" accept="image/*" multiple>
+    <button class="primary" id="export"><i class="ph ph-download-simple"></i>Export</button>
+  </header>
+  <main>
+    <nav id="tools" aria-label="Drawing tools"></nav>
+    <section class="workspace">
+      <div class="bar">
+        <span class="dimensions"><i class="ph ph-frame-corners"></i><span id="dimensions"></span></span>
+        <div class="group">
+          <button id="grid" title="Pixel grid"><i class="ph ph-grid-four"></i></button>
+          <button id="skins" title="Onion skin (O)"><i class="ph ph-intersect"></i></button>
+        </div>
+        <div class="group zoom">
+          <button id="minus" title="Zoom out"><i class="ph ph-minus"></i></button>
+          <button id="zoom" title="Fit canvas"></button>
+          <button id="plus" title="Zoom in"><i class="ph ph-plus"></i></button>
+          <button id="fit" title="Fit canvas"><i class="ph ph-corners-out"></i></button>
+        </div>
+      </div>
+      <div id="viewport"><div id="paper"><canvas id="screen" aria-label="Drawing canvas"></canvas><div id="mesh" hidden></div></div></div>
+      <div class="status"><span id="position">X: — &nbsp; Y: —</span><span id="frame"></span></div>
+    </section>
+    <aside>
+      <section>
+        <h2>Color palette</h2>
+        <select aria-label="Palette preset" id="preset"></select>
+        <div id="colors"></div>
+        <label class="color"><input type="color" id="ink" value="#ff845e"><span id="hex"></span><i class="ph ph-eyedropper"></i></label>
+      </section>
+      <section>
+        <h2 id="settings">Pencil</h2>
+        <label>Size <output id="sizeLabel"></output><input type="range" id="size" min="1" max="20" value="2"></label>
+        <label>Opacity <output id="alphaLabel"></output><input type="range" id="alpha" min="1" max="100" value="100"></label>
+      </section>
+      <section>
+        <h2>Onion skin <input type="checkbox" id="onion" aria-label="Onion skin"></h2>
+        <label>Ghost opacity <output id="ghostLabel"></output><input type="range" id="ghost" min="1" max="80" value="30"></label>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <div class="transport">
+      <h2>Timeline <small id="count"></small></h2>
+      <div class="group play">
+        <button id="prev" title="Previous frame (Left)"><i class="ph ph-skip-back"></i></button>
+        <button class="primary" id="play" title="Play (Space)"><i class="ph ph-play"></i></button>
+        <button id="next" title="Next frame (Right)"><i class="ph ph-skip-forward"></i></button>
+        <button id="loop" title="Loop playback" aria-pressed="true"><i class="ph ph-repeat"></i></button>
+        <select id="fps" aria-label="Frames per second"></select>
+      </div>
+      <div class="group actions">
+        <button id="tween" title="Auto-tween to next frame"><i class="ph ph-sparkle"></i><span>Tween</span></button>
+        <button id="duplicate" title="Duplicate frame (D)"><i class="ph ph-copy"></i></button>
+        <button id="delete" title="Delete frame"><i class="ph ph-trash"></i></button>
+      </div>
+    </div>
+    <div id="strip"></div>
+  </footer>
+  <dialog id="dialog"><form id="form">
+    <h2><span id="title"></span><button type="button" id="close" title="Close"><i class="ph ph-x"></i></button></h2>
+    <div id="fields"></div>
+    <p role="alert" id="error" hidden></p>
+    <button class="primary" id="confirm"></button>
+  </form></dialog>
+  <div role="status" id="message" hidden></div>
+</body>
+</html>
