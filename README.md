@@ -1,5 +1,7 @@
 # Flipkit
 
+[Open Flipkit on GitHub Pages](https://brent-broeckx.github.io/sprite-animation-studio/). GitHub Actions builds every push and pull request. Successful pushes to `main` publish the same build to Pages without the optional local logo.
+
 Run `npm ci` and `npm run dev` with Node.js 22.12+ and open the URL Vite prints. `npm run build` creates `dist`; `npm run preview` serves the build.
 
 Press Space to play Moonhop, then pause, select a thumbnail and choose Tween. Use the project name to start a blank canvas or restore Moonhop. Import accepts multiple still images in selection order. Replace fits the first image within 1024 × 1024; Insert uses the current canvas. Both preserve aspect ratios.
